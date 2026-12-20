@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryCard from '../components/EntryCard.astro';
+const entries=(await getCollection('entries')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+const years=[...new Set(entries.map(e=>e.data.date.getFullYear()))];
+---
+<BaseLayout title="Timeline"><section class="page"><p class="eyebrow">A RECORD OF WHAT I HAVE BEEN EXPLORING</p><h1>Timeline<span class="dot">.</span></h1><p class="page-intro">A chronological view of what entered the archive. The dates are the dates I recorded for each item.</p></section>{years.length?years.map(year=><section class="section"><div class="section-head"><h2>{year}</h2></div><div class="entry-list">{entries.filter(e=>e.data.date.getFullYear()===year).map(entry=><EntryCard entry={entry}/>)}</div></section>):<p class="empty">Your timeline begins with the first entry.</p>}</BaseLayout>
