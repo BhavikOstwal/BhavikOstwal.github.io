@@ -9,4 +9,4 @@ description: "Andrej Karpathy's Neural Networks: Zero to Hero YouTube playlist."
 source: "https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&si=FBuqM8gl2ecgZv-r"
 ---
 
-
+Revising autograd and GPT architecture
