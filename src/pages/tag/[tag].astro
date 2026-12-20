@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryCard from '../../components/EntryCard.astro';
+export async function getStaticPaths(){const all=await getCollection('entries');const tags=[...new Set(all.flatMap(e=>e.data.tags))];return tags.map(tag=>({params:{tag},props:{tag}}));}
+const {tag}=Astro.props;
+const entries=(await getCollection('entries')).filter(e=>e.data.tags.includes(tag)).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+---
+<BaseLayout title={`#${tag}`}><section class="page"><p class="eyebrow">A THREAD THROUGH THE ARCHIVE</p><h1>#{tag}<span class="dot">.</span></h1><p class="page-intro">{entries.length} {entries.length===1?'entry':'entries'} connected by this tag.</p></section><div class="entry-list">{entries.map(entry=><EntryCard entry={entry}/>)}</div></BaseLayout>
