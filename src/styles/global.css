@@ -29,16 +29,23 @@ a:hover { color: var(--accent); }
   min-height: 78px;
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 1000;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  background: rgba(245, 241, 232, .97);
+  box-shadow: 0 1px 0 rgba(73,56,45,.035);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.top-inner {
+  max-width: 980px;
+  min-height: 78px;
+  margin: 0 auto;
+  padding: 0 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  border-bottom: 1px solid var(--line);
-  background: rgba(245, 241, 232, .96);
-  box-shadow: 0 1px 0 rgba(73,56,45,.035);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 .wordmark { font: 18px 'Libre Baskerville', Georgia, serif; letter-spacing: -.5px; }
 .top nav { display: flex; gap: 27px; }
@@ -52,20 +59,9 @@ main { min-height: 70vh; }
   margin: 0;
   color: var(--ink);
 }
-.intro, .page-intro {
-  font-size: 18px;
-  line-height: 1.7;
-  color: #716052;
-  max-width: 610px;
-  margin: 20px 0 0;
-}
+.intro, .page-intro { font-size: 18px; line-height: 1.7; color: #716052; max-width: 610px; margin: 20px 0 0; }
 .home-links { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 25px; }
-.home-links a, .source {
-  font-size: 15px;
-  border-bottom: 1px solid #b9a58f;
-  padding-bottom: 3px;
-  transition: border-color .15s ease, color .15s ease;
-}
+.home-links a, .source { font-size: 15px; border-bottom: 1px solid #b9a58f; padding-bottom: 3px; transition: border-color .15s ease, color .15s ease; }
 .home-links a:hover, .source:hover { border-color: var(--rust); color: var(--rust); }
 .section { padding: 30px 0 38px; border-top: 1px solid var(--line); }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
@@ -100,7 +96,7 @@ main { min-height: 70vh; }
 .empty { color: var(--muted); font-style: italic; }
 @media (max-width: 650px) {
   .shell { padding: 0 21px; }
-  .top { min-height: 0; align-items: flex-start; flex-direction: column; padding: 15px 0 13px; gap: 12px; }
+  .top-inner { min-height: 0; align-items: flex-start; flex-direction: column; padding: 15px 21px 13px; gap: 12px; }
   .top nav { gap: 19px; flex-wrap: wrap; }
   .hero { padding: 58px 0 43px; }
   .hero h1 { font-size: 37px; }
