@@ -245,3 +245,11 @@ body::before {
   .shell::before { left: 0; }
   .shell::after { right: 0; }
 }
+
+/* Keep interface labels typographic, without decorative glyphs. */
+.wordmark::after,
+.section::before,
+.foot::before {
+  content: none !important;
+  display: none !important;
+}
