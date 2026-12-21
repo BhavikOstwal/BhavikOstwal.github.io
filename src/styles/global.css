@@ -380,3 +380,33 @@ body::before {
     padding: 14px 20px 12px;
   }
 }
+
+
+/* Keep the mobile masthead flush with the viewport and fully opaque.
+   This prevents scrolling text from showing through or above the bar in iOS Safari. */
+.top {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  margin-top: 0;
+  background: #493326 !important;
+  opacity: 1;
+  isolation: isolate;
+  z-index: 2000;
+}
+@media (max-width: 650px) {
+  .top {
+    top: 0;
+    margin-top: 0;
+    width: 100%;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    background: #493326 !important;
+    box-shadow: 0 3px 10px rgba(55, 38, 27, .16);
+  }
+  .top-inner {
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: 12px;
+  }
+}
