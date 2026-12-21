@@ -3,7 +3,7 @@ const { entry } = Astro.props;
 const date = entry.data.date.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 ---
 <article class="entry-card">
-<div class="entry-top"><div><div class="meta">{entry.data.kind} · {date}</div><h3><a href={`/entry/${entry.slug}/`}>{entry.data.title}</a></h3></div>{entry.data.status && <span class="meta">{entry.data.status}</span>}</div>
+<div class="entry-top"><div><div class="meta">{entry.data.kind}, {date}</div><h3><a href={`/entry/${entry.slug}/`}>{entry.data.title}</a></h3></div>{entry.data.status && <span class="meta">{entry.data.status}</span>}</div>
 {entry.data.description && <p>{entry.data.description}</p>}
 {entry.data.tags.length>0 && <div class="tags">{entry.data.tags.map(tag=><a class="tag" href={`/tag/${encodeURIComponent(tag)}/`}>{tag}</a>)}</div>}
 </article>
