@@ -191,3 +191,57 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+
+/* A more visible, restrained archival-paper finish */
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: #f2ecdf;
+  background-image:
+    radial-gradient(ellipse at 12% 14%, rgba(255,255,255,.52), transparent 38%),
+    radial-gradient(ellipse at 88% 72%, rgba(133,99,65,.055), transparent 44%),
+    linear-gradient(90deg, rgba(115,83,54,.025), transparent 12%, transparent 88%, rgba(115,83,54,.025));
+  background-attachment: fixed;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .28;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='papergrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23papergrain)' opacity='.34'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(6deg, transparent 0 17px, rgba(115,83,54,.018) 18px, transparent 19px 37px);
+  background-size: 240px 240px, auto;
+  mix-blend-mode: multiply;
+}
+.shell {
+  position: relative;
+  z-index: 1;
+}
+.top {
+  background: rgba(242,236,223,.96);
+}
+/* Fine page-edge rules, like the margin of an old book */
+@media (min-width: 1100px) {
+  .shell::before,
+  .shell::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(126,94,65,.12) 9%,
+      rgba(126,94,65,.12) 91%,
+      transparent
+    );
+    pointer-events: none;
+  }
+  .shell::before { left: 0; }
+  .shell::after { right: 0; }
+}
