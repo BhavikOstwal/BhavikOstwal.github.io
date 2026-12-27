@@ -10,8 +10,9 @@ const path = Astro.url.pathname;
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content={description} />
-<meta name="theme-color" content="#493326" />
+<meta name="theme-color" content="#e4d8c4" />
 <title>{title === 'Bhavik Ostwal blog' ? title : `${title} | Bhavik Ostwal blog`}</title>
+<link rel="alternate" type="application/rss+xml" title="Bhavik Ostwal blog" href="/rss.xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
@@ -25,7 +26,7 @@ const path = Astro.url.pathname;
 </header>
 <div class="shell">
   <main><slot /></main>
-  <footer class="foot"><a href="https://github.com/BhavikOstwal/BhavikOstwal.github.io">GitHub repository</a></footer>
+  <footer class="foot"><div class="foot-links"><a href="/rss.xml">RSS feed</a><a href="https://github.com/BhavikOstwal/BhavikOstwal.github.io">GitHub repository</a></div></footer>
 </div>
 </body>
 </html>
