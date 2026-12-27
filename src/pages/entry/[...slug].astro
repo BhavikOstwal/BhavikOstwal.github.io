@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
 export async function getStaticPaths(){const entries=await getCollection('entries');return entries.map(entry=>({params:{slug:entry.slug},props:{entry}}));}
 const {entry}=Astro.props;
 const {Content}=await render(entry);
@@ -20,5 +21,6 @@ const date=entry.data.date.toLocaleDateString('en-IN',{day:'numeric',month:'long
     {entry.data.cover&&<img class="entry-cover" src={entry.data.cover} alt={`Cover image for ${entry.data.title}`} />}
     {entry.data.media&&<div class="media-frame"><iframe src={entry.data.media} title={entry.data.title} loading="lazy" allowfullscreen></iframe></div>}
     <div class="entry-body"><Content /></div>
+    <Comments />
   </article>
 </BaseLayout>
