@@ -25,32 +25,6 @@ body {
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }
 .shell { max-width: 980px; margin: 0 auto; padding: 0 36px; }
-.top {
-  min-height: 78px;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
-  border-bottom: 1px solid var(--line);
-  background: rgba(245, 241, 232, .97);
-  box-shadow: 0 1px 0 rgba(73,56,45,.035);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-.top-inner {
-  max-width: 980px;
-  min-height: 78px;
-  margin: 0 auto;
-  padding: 0 36px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.wordmark { font: 18px 'Libre Baskerville', Georgia, serif; letter-spacing: -.5px; }
-.top nav { display: flex; gap: 27px; }
-.top nav a { font-size: 14px; color: var(--muted); transition: color .15s ease; }
-.top nav a:hover, .top nav a.active { color: var(--ink); }
 main { min-height: 70vh; }
 .hero { padding: 82px 0 58px; max-width: 700px; }
 .hero h1, .page h1, .entry h1 {
@@ -96,8 +70,6 @@ main { min-height: 70vh; }
 .empty { color: var(--muted); font-style: italic; }
 @media (max-width: 650px) {
   .shell { padding: 0 21px; }
-  .top-inner { min-height: 0; align-items: flex-start; flex-direction: column; padding: 15px 21px 13px; gap: 12px; }
-  .top nav { gap: 19px; flex-wrap: wrap; }
   .hero { padding: 58px 0 43px; }
   .hero h1 { font-size: 37px; }
   .entry-top { display: block; }
@@ -127,25 +99,6 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
 }
-.top {
-  border-top: 1px solid rgba(112,82,57,.22);
-  background: rgba(244,239,229,.97);
-}
-.top::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 3px;
-  border-bottom: 1px solid rgba(112,82,57,.10);
-  pointer-events: none;
-}
-.wordmark::after {
-  content: "  ✳";
-  color: #a17d5c;
-  font-size: 10px;
-  vertical-align: 4px;
-}
 .hero h1, .page h1, .entry h1 {
   text-shadow: .35px .35px 0 rgba(73,56,45,.16);
 }
@@ -169,8 +122,6 @@ body::before {
   transition: padding-left .2s ease;
 }
 .entry-card:hover { padding-left: 7px; }
-.top nav a { transition: color .18s ease, transform .18s ease; }
-.top nav a:hover { transform: translateY(-1px); }
 .media-frame, .entry-cover {
   border: 1px solid rgba(112,82,57,.18);
   padding: 3px;
@@ -221,9 +172,6 @@ body::before {
   position: relative;
   z-index: 1;
 }
-.top {
-  background: rgba(242,236,223,.96);
-}
 /* Fine page-edge rules, like the margin of an old book */
 @media (min-width: 1100px) {
   .shell::before,
@@ -244,14 +192,6 @@ body::before {
   }
   .shell::before { left: 0; }
   .shell::after { right: 0; }
-}
-
-/* Keep interface labels typographic, without decorative glyphs. */
-.wordmark::after,
-.section::before,
-.foot::before {
-  content: none !important;
-  display: none !important;
 }
 
 
@@ -276,175 +216,6 @@ body::before {
   background-size: 420px 420px;
   background-repeat: repeat;
   mix-blend-mode: multiply;
-}
-
-
-/* Coffee-toned masthead */
-.top {
-  background: rgba(83, 59, 44, .98);
-  border-top: 1px solid rgba(255, 246, 232, .10);
-  border-bottom: 1px solid #80634d;
-  box-shadow:
-    0 2px 7px rgba(55, 38, 27, .10),
-    inset 0 -1px 0 rgba(255, 246, 232, .07);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-.top-inner {
-  min-height: 78px;
-}
-.wordmark {
-  color: #f2e8d9;
-  font-size: 19px;
-  letter-spacing: -.6px;
-  transition: color .18s ease;
-}
-.wordmark:hover {
-  color: #fffaf1;
-}
-.top nav a {
-  color: #d5c2ad;
-  font-size: 14px;
-  letter-spacing: .01em;
-  transition: color .18s ease, opacity .18s ease;
-}
-.top nav a:hover,
-.top nav a.active {
-  color: #fff5e6;
-}
-.top nav a.active {
-  text-decoration: underline;
-  text-decoration-color: rgba(226, 201, 171, .62);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 7px;
-}
-@media (max-width: 650px) {
-  .top-inner {
-    min-height: 0;
-  }
-}
-
-
-/* Inset coffee masthead, aligned with the reading column */
-.top {
-  width: min(980px, calc(100% - 72px));
-  margin: 14px auto 0;
-  top: 12px;
-  border: 1px solid #6b4b36;
-  border-bottom-color: #8a684d;
-  border-radius: 2px;
-  background: #493326 !important;
-  box-shadow:
-    0 3px 10px rgba(55, 38, 27, .13),
-    inset 0 1px 0 rgba(255, 245, 230, .08);
-}
-.top::after {
-  left: 1px;
-  right: 1px;
-  bottom: 3px;
-  border-bottom-color: rgba(238, 220, 195, .12);
-}
-.top-inner {
-  max-width: none;
-  min-height: 76px;
-  padding: 0 36px;
-}
-.wordmark {
-  color: #f3e8d8 !important;
-  font-size: 19px;
-  letter-spacing: -.45px;
-}
-.wordmark:hover { color: #fffaf1 !important; }
-.top nav a {
-  color: #d8c4ad !important;
-  font-size: 14px;
-}
-.top nav a:hover,
-.top nav a.active {
-  color: #fff5e7 !important;
-}
-.top nav a.active {
-  text-decoration: underline;
-  text-decoration-color: #c4a17c;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 7px;
-}
-@media (max-width: 650px) {
-  .top {
-    width: calc(100% - 42px);
-    margin-top: 10px;
-    top: 8px;
-  }
-  .top-inner {
-    min-height: 0;
-    padding: 14px 20px 12px;
-  }
-}
-
-
-/* Keep the mobile masthead flush with the viewport and fully opaque.
-   This prevents scrolling text from showing through or above the bar in iOS Safari. */
-.top {
-  position: -webkit-sticky;
-  position: sticky;
-  top: 0;
-  margin-top: 0;
-  background: #493326 !important;
-  opacity: 1;
-  isolation: isolate;
-  z-index: 2000;
-}
-@media (max-width: 650px) {
-  .top {
-    top: 0;
-    margin-top: 0;
-    width: 100%;
-    border-left: 0;
-    border-right: 0;
-    border-radius: 0;
-    background: #493326 !important;
-    box-shadow: 0 3px 10px rgba(55, 38, 27, .16);
-  }
-  .top-inner {
-    padding-top: max(14px, env(safe-area-inset-top));
-    padding-bottom: 12px;
-  }
-}
-
-
-/* Softer walnut masthead, matched to the parchment page */
-.top {
-  background: linear-gradient(180deg, #e4d8c4 0%, #d9c8ad 100%) !important;
-  border-color: #c7b397;
-  border-top-color: #eee4d4;
-  border-bottom-color: #b9a184;
-  box-shadow:
-    0 3px 9px rgba(78, 58, 39, .09),
-    inset 0 1px 0 rgba(255, 250, 240, .62);
-}
-.top-inner {
-  color: #49382d;
-}
-.wordmark,
-.wordmark:hover {
-  color: #49382d !important;
-}
-.top nav a {
-  color: #75624e !important;
-}
-.top nav a:hover,
-.top nav a.active {
-  color: #3e2d21 !important;
-}
-.top nav a.active {
-  text-decoration-color: #96795b;
-}
-@media (max-width: 650px) {
-  .top {
-    background: linear-gradient(180deg, #e4d8c4 0%, #d9c8ad 100%) !important;
-    border-left: 0;
-    border-right: 0;
-  }
 }
 
 
@@ -478,4 +249,20 @@ body::before {
     flex-wrap: wrap;
     gap: 16px;
   }
+}
+
+/* Header: flat, same paper as the page */
+.top { position: sticky; top: 0; z-index: 1000; background: var(--paper-base); border-bottom: 1px solid var(--line); }
+.top-inner { max-width: 980px; min-height: 64px; margin: 0 auto; padding: env(safe-area-inset-top, 0px) 36px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.wordmark { font: 18px 'Libre Baskerville', Georgia, serif; letter-spacing: -.4px; color: var(--ink); }
+.top nav { display: flex; gap: 26px; }
+.top nav a { font-size: 15px; color: #75624e; padding: 4px 0; border-bottom: 1px solid transparent; }
+.top nav a:hover { color: var(--ink); }
+.top nav a.active { color: var(--ink); border-bottom-color: var(--accent); }
+/* Paper grain covers header and page alike, so there is no seam */
+:root { --paper-base: #f5f1e8; }
+body::before { z-index: 1001; }
+@media (max-width: 650px) {
+  .top-inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: calc(14px + env(safe-area-inset-top, 0px)) 21px 10px; }
+  .top nav { gap: 20px; }
 }
