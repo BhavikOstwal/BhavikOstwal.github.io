@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-const { title = 'Bhavik Ostwal', description = 'A personal collection of reading, notes, resources, and projects.' } = Astro.props;
+const { title = 'Bhavik Ostwal blog', description = 'A personal collection of reading, notes, resources, and projects.' } = Astro.props;
 const nav = [{href:'/archive/',label:'Archive'},{href:'/timeline/',label:'Timeline'},{href:'/about/',label:'About'}];
 const path = Astro.url.pathname;
 ---
@@ -11,7 +11,7 @@ const path = Astro.url.pathname;
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content={description} />
 <meta name="theme-color" content="#493326" />
-<title>{title} | Bhavik Ostwal</title>
+<title>{title === 'Bhavik Ostwal blog' ? title : `${title} | Bhavik Ostwal blog`}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
