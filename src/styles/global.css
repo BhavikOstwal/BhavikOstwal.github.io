@@ -410,3 +410,39 @@ body::before {
     padding-bottom: 12px;
   }
 }
+
+
+/* Softer walnut masthead, matched to the parchment page */
+.top {
+  background: linear-gradient(180deg, #e4d8c4 0%, #d9c8ad 100%) !important;
+  border-color: #c7b397;
+  border-top-color: #eee4d4;
+  border-bottom-color: #b9a184;
+  box-shadow:
+    0 3px 9px rgba(78, 58, 39, .09),
+    inset 0 1px 0 rgba(255, 250, 240, .62);
+}
+.top-inner {
+  color: #49382d;
+}
+.wordmark,
+.wordmark:hover {
+  color: #49382d !important;
+}
+.top nav a {
+  color: #75624e !important;
+}
+.top nav a:hover,
+.top nav a.active {
+  color: #3e2d21 !important;
+}
+.top nav a.active {
+  text-decoration-color: #96795b;
+}
+@media (max-width: 650px) {
+  .top {
+    background: linear-gradient(180deg, #e4d8c4 0%, #d9c8ad 100%) !important;
+    border-left: 0;
+    border-right: 0;
+  }
+}
