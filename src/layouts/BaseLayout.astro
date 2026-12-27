@@ -19,7 +19,7 @@ const path = Astro.url.pathname;
 <body>
 <header class="top">
   <div class="top-inner">
-    <a class="wordmark" href="/">Bhavik Ostwal</a>
+    <a class="wordmark" href="/">Bhavik Ostwal blog</a>
     <nav>{nav.map(n=><a class:list={{active:path===n.href}} href={n.href}>{n.label}</a>)}</nav>
   </div>
 </header>
