@@ -284,3 +284,15 @@ body::before { z-index: 1001; }
   .top-inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: calc(14px + env(safe-area-inset-top, 0px)) 21px 10px; }
   .top nav { gap: 20px; }
 }
+
+
+/* Typeset inline and display mathematics with KaTeX */
+.entry-body .katex {
+  font-size: 1.04em;
+}
+.entry-body .katex-display {
+  margin: 1.3em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .2em 0;
+}

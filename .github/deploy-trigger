@@ -1,4 +1,4 @@
-Deployment batch: 2026-12-31
+Deployment batch: 2026-12-31 math-rendering-and-image-quality-fix
 
 This file triggers the GitHub Pages workflow when it changes on main.
 Update it in the final commit when a batch of site changes is ready to publish.
