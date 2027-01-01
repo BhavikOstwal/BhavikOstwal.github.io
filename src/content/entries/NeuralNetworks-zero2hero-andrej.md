@@ -1,13 +1,13 @@
 ---
-title: "Neural Networks: Zero to Hero by Andrej Karpathy"
+title: "Some important learnings while training Neural Networks"
 date: 2026-12-18
 kind: video
 sourceType: youtube
-author: "Andrej Karpathy"
+author: "Bhavik Ostwal"
 tags: [machine-learning, neural-networks, deep-learning, pytorch, backpropagation, transformers]
 status: in-progress
 importance: essential
-description: "Learning how neural networks work by building them from scratch, from small examples to GPT."
+description: "Learnings and useful insights from Andrej Karpathy's lectures and blog posts on neural networks, backpropagation, and transformers."
 url: "https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&si=FBuqM8gl2ecgZv-r"
 media: "https://www.youtube-nocookie.com/embed/videoseries?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ"
 ---
